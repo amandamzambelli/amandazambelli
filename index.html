@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- EDIT: page title + description shown in browser tabs and search results -->
+<title>Amanda Zambelli — Program Leadership & Applied AI</title>
+<meta name="description" content="Program leader and hands-on AI builder. Governance, operating models, and shipped tools at enterprise scale." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --paper:#F5F6F4;
+    --surface:#FFFFFF;
+    --ink:#14181F;
+    --ink-soft:#4A525E;
+    --line:#D8DCD8;
+    --line-strong:#C3C9C3;
+    --accent:#1F6F6B;
+    --accent-deep:#164F4C;
+    --maxw:1080px;
+    --pad:clamp(1.25rem,5vw,2.5rem);
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --body:"Inter",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:1.02rem;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);}
+
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 1rem;
+  }
+
+  /* ---------- Header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;}
+  .brand{font-family:var(--mono);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;font-weight:500;}
+  .brand span{color:var(--accent);}
+  .nav{display:flex;gap:1.5rem;}
+  .nav a{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);transition:color .2s;}
+  .nav a:hover{color:var(--accent);}
+  @media (max-width:640px){.nav{display:none;}}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding-block:clamp(3.5rem,9vw,6.5rem) clamp(3rem,7vw,5rem);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  /* signature: faint blueprint grid */
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(120% 80% at 30% 0%,#000 40%,transparent 78%);
+            mask-image:radial-gradient(120% 80% at 30% 0%,#000 40%,transparent 78%);
+    opacity:.5;
+  }
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(1.5rem,5vw,3.5rem);align-items:end;}
+  @media (max-width:820px){.hero .wrap{grid-template-columns:1fr;align-items:start;}}
+
+  .hero h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(2.3rem,5.6vw,4.1rem);
+    line-height:1.04;
+    letter-spacing:-.02em;
+    margin:0 0 1.25rem;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent);}
+  .hero .lede{font-size:1.08rem;color:var(--ink-soft);max-width:44ch;margin:0 0 1.9rem;}
+
+  .cta-row{display:flex;flex-wrap:wrap;gap:.75rem;}
+  .btn{
+    font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+    text-decoration:none;padding:.7rem 1.1rem;border:1px solid var(--ink);border-radius:2px;
+    transition:background .2s,color .2s,border-color .2s,transform .2s;
+    display:inline-block;
+  }
+  .btn.primary{background:var(--ink);color:var(--paper);}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent);}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* spec sheet */
+  .spec{
+    border:1px solid var(--line-strong);
+    background:var(--surface);
+    border-radius:3px;
+  }
+  .spec .spec-top{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-soft);padding:.6rem .9rem;border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;
+  }
+  .spec dl{margin:0;padding:.4rem .9rem .8rem;}
+  .spec dt{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:.85rem;}
+  .spec dd{margin:.15rem 0 0;font-size:.92rem;}
+
+  /* ---------- Sections ---------- */
+  .section{padding-block:clamp(3rem,7vw,5rem);border-bottom:1px solid var(--line);}
+  .section-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:2.25rem;}
+  .section-head h2{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.01em;margin:0;}
+  .section-head .idx{font-family:var(--mono);font-size:.8rem;color:var(--accent);}
+  .section > .wrap > .intro{color:var(--ink-soft);max-width:60ch;margin:-1.25rem 0 2.25rem;}
+
+  /* about */
+  .about p{font-size:1.12rem;max-width:60ch;margin:0 0 1.1rem;}
+  .about p:last-child{margin-bottom:0;}
+
+  /* case studies */
+  .case{
+    display:grid;grid-template-columns:180px 1fr;gap:clamp(1rem,4vw,2.5rem);
+    padding-block:2rem;border-top:1px solid var(--line);
+  }
+  .case:first-of-type{border-top:none;padding-top:0;}
+  @media (max-width:720px){.case{grid-template-columns:1fr;gap:1rem;}}
+  .case-meta dt{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:.8rem;}
+  .case-meta dt:first-child{margin-top:0;}
+  .case-meta dd{margin:.1rem 0 0;font-family:var(--mono);font-size:.82rem;color:var(--ink-soft);}
+  .case-body h3{font-family:var(--display);font-weight:500;font-size:1.3rem;margin:0 0 .6rem;letter-spacing:-.01em;}
+  .case-body p{margin:0 0 .7rem;color:var(--ink-soft);}
+  .case-body .result{color:var(--ink);font-weight:500;}
+
+  /* card grids */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.1rem;}
+  .card{
+    background:var(--surface);border:1px solid var(--line-strong);border-radius:3px;
+    padding:1.4rem;display:flex;flex-direction:column;gap:.55rem;
+    transition:transform .2s,border-color .2s,box-shadow .2s;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 30px -18px rgba(20,24,31,.4);}
+  .card .kicker{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+  .card h3{font-family:var(--display);font-weight:500;font-size:1.18rem;margin:0;letter-spacing:-.01em;}
+  .card p{margin:0;color:var(--ink-soft);font-size:.95rem;}
+  .card .links{margin-top:auto;padding-top:.6rem;display:flex;gap:1rem;}
+  .card .links a{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s;}
+  .card .links a:hover{border-color:var(--accent);}
+  .card.placeholder{border-style:dashed;background:transparent;}
+  .card.placeholder h3,.card.placeholder p{color:var(--ink-soft);}
+
+  /* ---------- Contact / footer ---------- */
+  .contact{padding-block:clamp(3.5rem,8vw,5.5rem);}
+  .contact h2{font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.02em;margin:0 0 1.4rem;max-width:16ch;}
+  .contact-links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.5rem;}
+  .foot{border-top:1px solid var(--line);}
+  .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding-block:1.4rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <!-- EDIT: your initials / name -->
+    <a class="brand" href="#top">Amanda&nbsp;Zambelli<span>.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#prototypes">Prototypes</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Program Leadership &times; Applied AI</p>
+        <!-- EDIT: your one-line thesis. Keep it short and specific. -->
+        <h1>I build the systems, and increasingly the <em>AI</em>, that let large organizations move as one.</h1>
+        <p class="lede">Corporate VP and senior program leader with over a decade turning ambiguous, enterprise-wide problems into governance, operating models, and shipped tools. Now building with agentic AI, MCP, and Claude Code.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#work">View selected work</a>
+          <!-- EDIT: your email -->
+          <a class="btn ghost" href="mailto:you@example.com">Get in touch</a>
+        </div>
+      </div>
+
+      <!-- Signature element: a spec sheet, the way you'd document an operating model -->
+      <aside class="spec" aria-label="At a glance">
+        <div class="spec-top"><span>Profile</span><span>v.2026</span></div>
+        <dl>
+          <dt>Role</dt><dd>Program leader / PMO owner</dd>
+          <dt>Experience</dt><dd>10+ years, enterprise scale</dd>
+          <dt>Focus</dt><dd>Program &amp; product management in AI</dd>
+          <dt>Stack</dt><dd>Claude Code &middot; MCP &middot; Custom GPTs &middot; Agentic workflows</dd>
+          <!-- EDIT: location / work preference -->
+          <dt>Based</dt><dd>New York metro &middot; Open to remote</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section class="section about reveal" id="about">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <!-- EDIT: 2 short paragraphs in your voice -->
+      <p>I lead large, cross-functional programs with company-wide impact: framing ambiguous problems into clear structure, standing up the governance and operating rhythms that keep many teams aligned, and driving execution through influence rather than authority.</p>
+      <p>What sets my work apart now is that I build. I use AI tools daily to redesign how work gets done, from agentic workflows and MCP integrations to prototypes I ship myself, and I bring that hands-on fluency into every program I run.</p>
+    </div>
+  </section>
+
+  <!-- ==================== SELECTED WORK ==================== -->
+  <section class="section reveal" id="work">
+    <div class="wrap">
+      <div class="section-head"><span class="idx">01</span><h2>Selected work</h2></div>
+      <p class="intro">A few programs I've owned end to end. Details are abstracted where the underlying work is confidential.</p>
+
+      <!-- CASE 1 — EDIT freely. Verify the 80% figure is one you're comfortable publishing. -->
+      <article class="case">
+        <dl class="case-meta">
+          <dt>Context</dt><dd>Enterprise PMO, Fortune 100 insurer</dd>
+          <dt>Role</dt><dd>Program owner</dd>
+          <dt>Year</dt><dd>2024&ndash;25</dd>
+        </dl>
+        <div class="case-body">
+          <h3>AI-driven intake &amp; governance redesign</h3>
+          <p>The intake process was manual and slow, and leadership had no real-time view of the portfolio. I reframed it as a product problem, defined the information architecture, operating rhythms, and accountability frameworks, and integrated AI plus automation to run it.</p>
+          <p class="result">Result: ~80% reduction in manual overhead and full portfolio visibility for leadership.</p>
+        </div>
+      </article>
+
+      <!-- CASE 2 -->
+      <article class="case">
+        <dl class="case-meta">
+          <dt>Context</dt><dd>Advisor &amp; agent platform</dd>
+          <dt>Role</dt><dd>Program lead</dd>
+          <dt>Year</dt><dd>2025&ndash;present</dd>
+        </dl>
+        <div class="case-body">
+          <h3>A single operating surface for daily work</h3>
+          <p>New business, in-force management, meetings, and workflow lived in separate places. I'm leading an AI-driven build that consolidates them into one system of record, designing how people, content, and AI agents work side by side.</p>
+          <!-- EDIT: add a concrete outcome or status when you can -->
+          <p class="result">Result: [add adoption, time saved, or teams aligned].</p>
+        </div>
+      </article>
+
+      <!-- CASE 3 -->
+      <article class="case">
+        <dl class="case-meta">
+          <dt>Context</dt><dd>Enterprise delivery</dd>
+          <dt>Role</dt><dd>Senior PM</dd>
+          <dt>Year</dt><dd>2018&ndash;21</dd>
+        </dl>
+        <div class="case-body">
+          <h3>Delivery governance framework</h3>
+          <p>Defined and institutionalized enterprise-wide frameworks for intake, prioritization, and delivery governance, and built the operating models and standards that drove alignment across business, technology, and operations.</p>
+          <!-- EDIT -->
+          <p class="result">Result: [add # of teams or programs run on it].</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== AI PROTOTYPES ==================== -->
+  <section class="section reveal" id="prototypes">
+    <div class="wrap">
+      <div class="section-head"><span class="idx">02</span><h2>AI prototypes</h2></div>
+      <p class="intro">Things I've built. This is the section hiring managers at AI companies read most closely, so prioritize shipping one real, working prototype here.</p>
+      <div class="grid">
+        <!-- EDIT each card: name, one-line description, live link, write-up link -->
+        <article class="card">
+          <span class="kicker">Prototype</span>
+          <h3>[Prototype name]</h3>
+          <p>[One sentence: what it does and who it's for.]</p>
+          <div class="links">
+            <a href="#">View live</a>
+            <a href="#">How I built it</a>
+          </div>
+        </article>
+        <article class="card placeholder">
+          <span class="kicker">In progress</span>
+          <h3>[Next prototype]</h3>
+          <p>Replace this with a second small tool. Even a narrow, genuinely working one beats a long list of ideas.</p>
+          <div class="links"><a href="#">Coming soon</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WRITING & STRATEGY ==================== -->
+  <section class="section reveal" id="writing">
+    <div class="wrap">
+      <div class="section-head"><span class="idx">03</span><h2>Writing &amp; strategy</h2></div>
+      <p class="intro">Documents that show how I think: how I frame problems, make prioritization calls, and reason about AI in a regulated enterprise.</p>
+      <div class="grid">
+        <!-- EDIT: link each to a public doc (Notion page, PDF, Google Doc set to view-only) -->
+        <article class="card">
+          <span class="kicker">Product spec</span>
+          <h3>[PRD title]</h3>
+          <p>[What you were deciding and the point of view you took.]</p>
+          <div class="links"><a href="#">Read</a></div>
+        </article>
+        <article class="card">
+          <span class="kicker">Teardown</span>
+          <h3>[Product] teardown</h3>
+          <p>[A product you analyzed, and what you'd change.]</p>
+          <div class="links"><a href="#">Read</a></div>
+        </article>
+        <article class="card">
+          <span class="kicker">Point of view</span>
+          <h3>AI in the regulated enterprise</h3>
+          <p>[Your take on adopting AI safely inside a compliance-heavy org.]</p>
+          <div class="links"><a href="#">Read</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="section contact reveal" id="contact">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's talk about program and product work in AI.</h2>
+      <div class="contact-links">
+        <!-- EDIT all three links -->
+        <a class="btn primary" href="mailto:you@example.com">Email me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="#" >Download résumé (PDF)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; <span id="yr"></span> Amanda Zambelli</span>
+    <!-- Remove this line if you don't want it; it's a true, quiet signal for AI roles. -->
+    <span>Built with Claude Code</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Scroll reveal
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.12});
+    els.forEach(el=>io.observe(el));
+  } else {
+    els.forEach(el=>el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
